@@ -32,12 +32,12 @@ export function Hero() {
       <motion.div
         style={{ y }}
         aria-hidden="true"
-        className="absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-signal-900/40 blur-[120px] animate-float"
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-signal-900/40 blur-[120px] animate-float"
       />
       <motion.div
         style={{ y }}
         aria-hidden="true"
-        className="absolute top-1/3 left-[-15%] h-[420px] w-[420px] rounded-full bg-signal-500/10 blur-[100px] animate-float"
+        className="pointer-events-none absolute top-1/3 left-[-15%] h-[420px] w-[420px] rounded-full bg-signal-500/10 blur-[100px] animate-float"
       />
 
       <motion.div style={{ opacity }} className="container-px mx-auto max-w-6xl w-full pt-28">
