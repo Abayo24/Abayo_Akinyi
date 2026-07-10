@@ -1,80 +1,136 @@
-# Abayo Akinyi — Portfolio
+# Abayo Akinyi Portfolio
 
-A premium, dark-mode-first portfolio built with Next.js 15, TypeScript, Tailwind CSS,
-Framer Motion, and shadcn-style primitives.
+A modern, responsive portfolio showcasing my work as a Full Stack Software Developer. Built with Next.js 15, TypeScript, Tailwind CSS, Framer Motion, and shadcn/ui. The site highlights my projects, skills, experience, and provides an easy way for potential clients and employers to get in touch.
 
-## Design system
+## Live Demo
 
-- **Palette:** near-black ink (`#05070C`), off-white text, and a signature electric-blue
-  accent (`#3D5AFE`) with a deep-navy glow (`#0E1B4D`). Glassmorphism cards throughout.
-- **Type:** Space Grotesk (display), Inter (body), JetBrains Mono (labels, tags, code-style
-  section eyebrows like `// 01`) — a nod to the engineering/IDE aesthetic.
-- **Signature element:** the blinking terminal cursor in the hero and the `// NN.` mono
-  section labels, tying every section back to a developer's mental model.
+🌐 https://abayo-dev.vercel.app
 
-## Getting started
+## Preview
+
+![Portfolio Preview](public/og-image.png)
+
+## Tech Stack
+
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- shadcn/ui
+- Lucide React
+- Next Themes
+
+## Features
+
+- Responsive design for desktop, tablet, and mobile
+- Dark and light mode
+- Smooth animations and scroll effects
+- Interactive project showcase
+- Skills and technologies section
+- Professional experience timeline
+- Certifications section
+- Contact form
+- SEO optimized
+- Open Graph metadata
+- Dynamic sitemap and robots.txt
+
+## Getting Started
+
+Clone the repository.
+
+```bash
+git clone https://github.com/yourusername/portfolio.git
+```
+
+Navigate into the project.
+
+```bash
+cd portfolio
+```
+
+Install dependencies.
 
 ```bash
 npm install
+```
+
+Start the development server.
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000 to view the project.
 
-> **Note on fonts:** this build uses `next/font/google`, which fetches Space Grotesk, Inter,
-> and JetBrains Mono at build time. This requires outbound network access to
-> `fonts.googleapis.com` / `fonts.gstatic.com` (available on Vercel and most normal dev
-> machines). If you're building in a fully offline/sandboxed environment, swap the
-> `next/font/google` imports in `app/layout.tsx` for local font files or system fonts.
+## Project Structure
 
-## Before you launch
-
-1. **Resume** — `public/resume.pdf` currently contains your uploaded CV. Replace it with an
-   updated PDF any time; the "Download Resume" button in the About section always points to
-   `/resume.pdf`.
-2. **Testimonials** — `lib/data.ts` → `testimonials` currently holds **sample placeholder
-   quotes**, clearly marked as such. Swap in real client feedback before launch.
-3. **Blog posts** — `lib/data.ts` → `posts` are placeholder entries linking back to the blog
-   section. Wire them up to real articles (MDX, a CMS, or static pages) when ready.
-4. **Contact form** — `app/api/contact/route.ts` is a stub that only logs submissions to the
-   server console. Connect it to an email provider (e.g. Resend, Postmark) or a service like
-   Formspree before relying on it for real leads.
-5. **Images** — `og-image.png` and `favicon.ico` are referenced in `app/layout.tsx` metadata
-   but not included. Add your own in `public/` (1200×630 for the OG image).
-6. **Domain** — update `profile.site` in `lib/data.ts` to your real deployed URL; it feeds
-   the sitemap, robots.txt, canonical metadata, and JSON-LD structured data.
-7. **Socials** — the X/Twitter handle in `lib/data.ts` is a placeholder
-   (`https://x.com/abayo_dev`) — update it to your real handle.
-
-## Features implemented
-
-- Sticky navbar with active-section highlighting, mobile menu, and a `⌘K` command palette
-  (also triggerable with `/`) for jumping to any section or project.
-- Scroll-reveal animations, parallax hero, animated counters, animated skill bars, and a
-  scroll-progress indicator — all respecting `prefers-reduced-motion`.
-- Dark mode by default with a light/dark toggle (`next-themes`).
-- Searchable, filterable project grid with a case-study modal (problem, solution, features,
-  challenges, results) per project.
-- Testimonials carousel, certifications grid, blog preview grid, and a working contact form
-  UI wired to a stub API route.
-- SEO: per-page metadata, Open Graph + Twitter cards, JSON-LD `Person` schema, dynamic
-  `sitemap.xml` and `robots.txt`.
-- Subtle custom cursor on fine-pointer devices only (auto-disabled on touch and for
-  reduced-motion users).
-
-## Project structure
-
-```
-app/                 Routes, layout, metadata, sitemap/robots, contact API stub
-components/sections/ One file per page section (hero, about, skills, projects, ...)
-components/ui/       Small reusable primitives (button)
-lib/data.ts          All portfolio content — edit this file to update copy
+```text
+app/
+components/
+components/sections/
+components/ui/
+lib/
+public/
+styles/
 ```
 
-## Deploying
+## Customization
 
-This is a standard Next.js App Router project — deploy straight to Vercel:
+Most portfolio content is managed from:
+
+```text
+lib/data.ts
+```
+
+Update this file to modify:
+
+- Personal information
+- Skills
+- Experience
+- Projects
+- Certifications
+- Testimonials
+- Social links
+
+Replace the following before deploying your own version:
+
+- `public/resume.pdf`
+- `public/og-image.png`
+- `public/favicon.ico`
+
+If you use the contact form, connect the API route to an email provider such as Resend or Formspree.
+
+## Performance
+
+- App Router
+- Server Components
+- Image optimization
+- Code splitting
+- Responsive images
+- SEO best practices
+- Accessible UI components
+
+## Deployment
+
+Deploy easily with Vercel.
 
 ```bash
 npx vercel
 ```
+
+Or connect the repository to Vercel for automatic deployments on every push.
+
+## Contact
+
+**Abayo Akinyi**
+
+Portfolio: https://abayo-dev.vercel.app
+
+LinkedIn: https://www.linkedin.com/in/abayo
+
+Email: akinyi.dev@gmail.com
+
+## License
+
+This project is open source and available under the MIT License.
