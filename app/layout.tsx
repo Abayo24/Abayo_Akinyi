@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { Cursor } from "@/components/cursor";
 import { CommandPalette } from "@/components/command-palette";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { profile } from "@/lib/data";
 
 const spaceGrotesk = Space_Grotesk({
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Cursor />
           <CommandPalette />
           {children}
+          <WhatsAppButton />
         </ThemeProvider>
       </body>
     </html>

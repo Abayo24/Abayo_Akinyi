@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Github, Linkedin, Twitter, Mail, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -40,7 +41,8 @@ export function Hero() {
         className="pointer-events-none absolute top-1/3 left-[-15%] h-[420px] w-[420px] rounded-full bg-signal-500/10 blur-[100px] animate-float"
       />
 
-      <motion.div style={{ opacity }} className="container-px mx-auto max-w-6xl w-full pt-28">
+      <motion.div style={{ opacity }} className="container-px mx-auto max-w-6xl w-full pt-28 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-12 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,6 +114,23 @@ export function Hero() {
               <Icon className="h-4 w-4" />
             </a>
           ))}
+        </motion.div>
+        </div>
+
+        {/* Large screens only; smaller screens show the portrait in About. */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="relative hidden aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 lg:block"
+        >
+          <Image
+            src="/images/abayo-illustration.jpg"
+            alt={`Illustrated portrait of ${profile.name}`}
+            fill
+            sizes="(min-width: 1280px) 380px, (min-width: 1024px) 340px, 1px"
+            className="object-cover object-bottom"
+          />
         </motion.div>
       </motion.div>
     </section>

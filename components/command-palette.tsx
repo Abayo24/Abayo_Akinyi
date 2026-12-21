@@ -32,7 +32,10 @@ export function CommandPalette() {
 
   const go = (id: string) => {
     setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById(id);
+    if (section) section.scrollIntoView({ behavior: "smooth" });
+    // Article pages don't have the home page sections.
+    else window.location.assign(`/#${id}`);
   };
 
   return (

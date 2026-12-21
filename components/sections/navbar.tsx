@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Command, Sun, Moon, Download } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
+import { testimonials } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -12,7 +13,7 @@ const links = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "testimonials", label: "Testimonials" },
+  ...(testimonials.length > 0 ? [{ id: "testimonials", label: "Testimonials" }] : []),
   { id: "blog", label: "Blog" },
   { id: "contact", label: "Contact" },
 ];
@@ -61,7 +62,7 @@ export function Navbar() {
       <div
         className={cn(
           "container-px mx-auto max-w-6xl flex items-center justify-between rounded-2xl transition-all duration-300",
-          scrolled ? "glass px-4 py-2.5" : "px-2 py-1"
+          scrolled ? "glass !bg-ink-900/85 px-4 py-2.5" : "px-2 py-1"
         )}
       >
         <a

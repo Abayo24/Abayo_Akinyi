@@ -27,7 +27,7 @@ export function Testimonials() {
         index="06"
         title="What clients"
         title2="say"
-        description="Sample feedback illustrating the working style clients can expect — swap in real quotes as they come in."
+        description="Feedback from people I've worked with."
       />
 
       <div className="relative max-w-3xl mx-auto">

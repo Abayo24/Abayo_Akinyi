@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, ExternalLink, Github, X, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -8,12 +9,21 @@ import { Button } from "@/components/ui/button";
 import { projects, type Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-const allTech = Array.from(new Set(projects.flatMap((p) => p.tech))).sort();
+const INITIAL_COUNT = 8;
+
+// Most-used technologies first, so the filter row shows the most useful ones.
+const techCounts = projects
+  .flatMap((p) => p.tech)
+  .reduce((counts, t) => counts.set(t, (counts.get(t) ?? 0) + 1), new Map<string, number>());
+const topTech = Array.from(techCounts.keys())
+  .sort((a, b) => techCounts.get(b)! - techCounts.get(a)!)
+  .slice(0, 8);
 
 export function Projects() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<string | null>(null);
   const [active, setActive] = useState<Project | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const filtered = useMemo(() => {
     return projects.filter((p) => {
@@ -25,13 +35,16 @@ export function Projects() {
     });
   }, [query, filter]);
 
+  const collapsed = !showAll && !query && !filter && filtered.length > INITIAL_COUNT;
+  const visible = collapsed ? filtered.slice(0, INITIAL_COUNT) : filtered;
+
   return (
     <section id="projects" className="section-pad container-px mx-auto max-w-6xl">
       <SectionHeading
         index="03"
         title="Featured"
         title2="projects"
-        description="A selection of products I've designed and built end-to-end — from healthcare marketing sites to Kenyan retail dashboards."
+        description="A selection of products I've designed and built end-to-end — from live client websites to SaaS platforms and mobile apps for the Kenyan market."
       />
 
       <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8">
@@ -54,7 +67,7 @@ export function Projects() {
           >
             All
           </button>
-          {allTech.slice(0, 8).map((t) => (
+          {topTech.map((t) => (
             <button
               key={t}
               onClick={() => setFilter(t === filter ? null : t)}
@@ -70,7 +83,7 @@ export function Projects() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        {filtered.map((p, i) => (
+        {visible.map((p, i) => (
           <motion.article
             key={p.slug}
             initial={{ opacity: 0, y: 24 }}
@@ -79,11 +92,14 @@ export function Projects() {
             transition={{ duration: 0.5, delay: (i % 4) * 0.06 }}
             className="group glass rounded-3xl overflow-hidden flex flex-col"
           >
-            <div className="relative h-48 overflow-hidden bg-gradient-to-br from-signal-900 via-ink-800 to-ink-900">
-              <div className="absolute inset-0 flex items-center justify-center font-display text-6xl text-white/10 group-hover:text-white/15 group-hover:scale-110 transition-transform duration-500">
-                {p.title.slice(0, 2).toUpperCase()}
-              </div>
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent" />
+            <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-ink-800">
+              <Image
+                src={`/images/projects/${p.slug}.jpg`}
+                alt={`${p.title} preview`}
+                fill
+                sizes="(min-width: 1152px) 524px, (min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
             </div>
 
             <div className="p-6 flex flex-col flex-1">
@@ -131,6 +147,14 @@ export function Projects() {
         ))}
       </div>
 
+      {collapsed && (
+        <div className="mt-10 flex justify-center">
+          <Button variant="secondary" onClick={() => setShowAll(true)}>
+            Show all {projects.length} projects
+          </Button>
+        </div>
+      )}
+
       {filtered.length === 0 && (
         <p className="text-center text-mist-500 py-16">No projects match that search.</p>
       )}
@@ -161,6 +185,16 @@ export function Projects() {
                 >
                   <X className="h-4 w-4" />
                 </button>
+              </div>
+
+              <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-ink-800">
+                <Image
+                  src={`/images/projects/${active.slug}.jpg`}
+                  alt={`${active.title} preview`}
+                  fill
+                  sizes="(min-width: 672px) 608px, 100vw"
+                  className="object-cover object-top"
+                />
               </div>
 
               <div className="mt-6 flex flex-wrap gap-1.5">
