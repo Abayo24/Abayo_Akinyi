@@ -210,8 +210,8 @@ export const projects: Project[] = [
     results: "Live as the cathedral's official website.",
   },
   {
-    slug: "best-global-tutors",
-    title: "Best Global Tutors",
+    slug: "online-tutors-hub",
+    title: "Online Tutors Hub",
     description:
       "An online tutoring platform for IGCSE and A-Level lessons and study materials.",
     tech: ["TanStack Start", "React", "TypeScript", "Tailwind CSS", "Supabase"],
@@ -493,52 +493,6 @@ export const education = {
   coursework: "Data Structures, Algorithms, Operating Systems, OOP in C++, Compilers",
 };
 
-// Sample placeholder testimonials — replace with real client quotes before launch.
-export const testimonials = [
-  {
-    quote:
-      "Abayo took a vague idea and turned it into a site that actually looked like our brand. Communication was clear from day one to launch.",
-    name: "Ivy Khaguli",
-    role: "Founder, Ivorris Care",
-  },
-  {
-    quote:
-      "She works fast without cutting corners. Our dashboard is genuinely easier to use than the one we paid an agency for previously.",
-    name: "Kenny Morufu",
-    role: "CTO, Memail Global",
-  },
-  {
-    quote:
-      "Reliable, detail-oriented, and easy to brief. She caught requirements we hadn't even articulated yet.",
-    name: "Kieva",
-    role: "Founder, Fertitude",
-  },
-];
-
-// Placeholder posts 
-export const posts = [
-  {
-    slug: "learning-js-in-public",
-    title: "What learning JavaScript in public taught me about shipping",
-    excerpt:
-      "Notes from turning MDN deep-dives into carousel posts — and why explaining a concept is the fastest way to actually learn it.",
-    date: "2026-05-12",
-    readMinutes: 6,
-  },
-  {
-    slug: "mpesa-integrations-kenya",
-    title: "Designing for M-Pesa: what most tutorials get wrong",
-    excerpt:
-      "Lessons from wiring M-Pesa SMS parsing and reconciliation into real products for Kenyan businesses.",
-    date: "2026-04-02",
-    readMinutes: 8,
-  },
-  {
-    slug: "solo-dev-component-architecture",
-    title: "Structuring a 19-component app as a solo developer",
-    excerpt:
-      "How I planned SisterHood's component architecture before writing a single line of UI.",
-    date: "2026-02-18",
-    readMinutes: 5,
-  },
-];
+// Add real quotes here, with the person's permission. The section and its menu link
+// stay hidden while this list is empty.
+export const testimonials: { quote: string; name: string; role: string }[] = [];

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, ExternalLink, Github, X, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -91,11 +92,14 @@ export function Projects() {
             transition={{ duration: 0.5, delay: (i % 4) * 0.06 }}
             className="group glass rounded-3xl overflow-hidden flex flex-col"
           >
-            <div className="relative h-48 overflow-hidden bg-gradient-to-br from-signal-900 via-ink-800 to-ink-900">
-              <div className="absolute inset-0 flex items-center justify-center font-display text-6xl text-white/10 group-hover:text-white/15 group-hover:scale-110 transition-transform duration-500">
-                {p.title.slice(0, 2).toUpperCase()}
-              </div>
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent" />
+            <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-ink-800">
+              <Image
+                src={`/images/projects/${p.slug}.jpg`}
+                alt={`${p.title} preview`}
+                fill
+                sizes="(min-width: 1152px) 524px, (min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
             </div>
 
             <div className="p-6 flex flex-col flex-1">
@@ -181,6 +185,16 @@ export function Projects() {
                 >
                   <X className="h-4 w-4" />
                 </button>
+              </div>
+
+              <div className="relative mt-6 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-ink-800">
+                <Image
+                  src={`/images/projects/${active.slug}.jpg`}
+                  alt={`${active.title} preview`}
+                  fill
+                  sizes="(min-width: 672px) 608px, 100vw"
+                  className="object-cover object-top"
+                />
               </div>
 
               <div className="mt-6 flex flex-wrap gap-1.5">

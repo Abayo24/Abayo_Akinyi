@@ -1,7 +1,7 @@
 import { Mail, Linkedin, Github, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { profile } from "@/lib/data";
+import { profile, testimonials } from "@/lib/data";
 
 const infoItems = [
   { icon: WhatsAppIcon, label: "Chat on WhatsApp", href: profile.whatsapp },
@@ -15,7 +15,7 @@ export function Contact() {
   return (
     <section id="contact" className="section-pad container-px mx-auto max-w-6xl">
       <SectionHeading
-        index="08"
+        index={testimonials.length > 0 ? "08" : "07"}
         title="Let's build"
         title2="something"
         description="Have a project in mind, or a role you think I'd be a fit for? I usually reply within a day."

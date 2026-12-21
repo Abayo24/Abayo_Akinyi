@@ -9,7 +9,7 @@ import { Testimonials } from "@/components/sections/testimonials";
 import { Blog } from "@/components/sections/blog";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
-import { profile } from "@/lib/data";
+import { profile, testimonials } from "@/lib/data";
 
 export default function Home() {
   const jsonLd = {
@@ -41,7 +41,7 @@ export default function Home() {
         <Projects />
         <Experience />
         <Certifications />
-        <Testimonials />
+        {testimonials.length > 0 && <Testimonials />}
         <Blog />
         <Contact />
       </main>
