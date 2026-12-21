@@ -5,6 +5,9 @@ export const profile = {
     "I build scalable web and mobile products — from Kenyan retail dashboards to community platforms — turning business problems into clean, fast, reliable software.",
   email: "akinyi.dev@gmail.com",
   phone: "+254-769-622-996",
+  whatsapp:
+    "https://wa.me/254769622996?text=" +
+    encodeURIComponent("Hi Abayo, I saw your portfolio and I'd like to talk about a project."),
   location: "Nairobi, Kenya",
   github: "https://github.com/Abayo24",
   linkedin: "https://www.linkedin.com/in/abayoakinyi",
@@ -90,7 +93,6 @@ export type Project = {
   slug: string;
   title: string;
   description: string;
-  image: string;
   tech: string[];
   demo?: string;
   github?: string;
@@ -103,11 +105,311 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "kibandaski",
+    title: "Kibandaski",
+    description:
+      "A countrywide marketplace for finding and ordering from kibandaskis — Kenya's neighbourhood food kiosks.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    demo: "https://kibandaskiapp.vercel.app/",
+    github: "https://github.com/Abayo24/kibandaski",
+    problem:
+      "Kibandaskis feed a huge number of Kenyans but are hard to find online, and their owners have no simple way to publish a menu or take orders.",
+    solution:
+      "A marketplace where customers find kibandaskis by GPS or county and order in the app or on WhatsApp, while owners run their menu, hours and delivery from their phone.",
+    features: [
+      "Near-me and county search",
+      "In-app ordering with order tracking",
+      "Vendor dashboard for menus, hours and delivery",
+      "Admin approvals protected by 2-step verification",
+    ],
+    challenges:
+      "Keeping customer, vendor, rider and admin data separate, with access rules enforced in the database and covered by automated checks.",
+    results: "Deployed and live on the web.",
+  },
+  {
+    slug: "kazidocs",
+    title: "KaziDocs",
+    description:
+      "A free invoice, quotation and receipt maker for Kenyan businesses, with branded PDF downloads.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
+    demo: "https://kazidocs.top/",
+    problem:
+      "Small businesses need professional paperwork, but most invoicing tools ignore local details such as M-Pesa tills and KRA PINs.",
+    solution:
+      "A fast document builder with local payment and tax fields built in, vector PDF export and optional accounts that sync across devices.",
+    features: [
+      "Eight document layouts",
+      "True vector A4 PDF export",
+      "KRA PIN, M-Pesa and 16% VAT fields",
+      "Client directory and WhatsApp sharing",
+    ],
+    challenges:
+      "Producing sharp, consistent PDFs in the browser while keeping the app usable offline.",
+    results: "Live on its own domain and free to use.",
+  },
+  {
+    slug: "ivorris-care",
+    title: "Ivorris Care",
+    description:
+      "The website of a nurse-led home care and care coordination service in Nairobi.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel Blob"],
+    demo: "https://ivorriscare.co.ke/",
+    problem:
+      "A healthcare service needed a credible online presence and a simple way for families to explore services and get in touch.",
+    solution:
+      "A content-led site with WhatsApp enquiries, detailed service pages and a built-in dashboard where the team publishes its own articles.",
+    features: [
+      "Service, equipment and care coordination pages",
+      "WhatsApp click-to-chat enquiries",
+      "Article dashboard with a rich-text editor",
+      "In-browser FAQ assistant and structured data for search",
+    ],
+    challenges:
+      "Communicating trust for a healthcare brand while keeping publishing simple for a non-technical team.",
+    results: "Live on its own domain as the service's main online presence.",
+  },
+  {
+    slug: "reach-education",
+    title: "REACH-Education",
+    description:
+      "The website of a Kenyan non-profit bringing education to nomadic, pastoralist and refugee communities.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "PayPal API"],
+    demo: "https://reach4education.com/",
+    problem:
+      "The organisation's previous WordPress site lacked working online donations, search metadata and solid accessibility.",
+    solution:
+      "A full rebuild that keeps the brand, content and URLs, and adds server-verified donations, stronger security and better search visibility.",
+    features: [
+      "One-time and monthly PayPal giving flows",
+      "Contact, partner and volunteer enquiries",
+      "Search metadata and structured data",
+      "Automated unit, integration and smoke tests",
+    ],
+    challenges:
+      "Moving an established site to a new stack without losing its content or breaking existing links.",
+    results: "Live, replacing the previous WordPress site.",
+  },
+  {
+    slug: "st-stephens",
+    title: "St. Stephen's Cathedral",
+    description:
+      "The website of ACK St. Stephen's Cathedral Kisumu, with a dashboard church staff use to update it.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Sanity"],
+    demo: "https://ststephenscathedralkisumu.org/",
+    problem:
+      "The cathedral needed an accessible hub for services, ministries, events and announcements that staff could maintain themselves.",
+    solution:
+      "A content-first site backed by a customised Sanity dashboard, so staff can post events, notices, bulletins and photos without a developer.",
+    features: [
+      "Recurring events calendar",
+      "Announcements, bulletins and photo albums",
+      "Contact messages and prayer request inbox",
+      "Structured data for local search",
+    ],
+    challenges: "Making the dashboard simple enough for long-term, non-technical upkeep.",
+    results: "Live as the cathedral's official website.",
+  },
+  {
+    slug: "best-global-tutors",
+    title: "Best Global Tutors",
+    description:
+      "An online tutoring platform for IGCSE and A-Level lessons and study materials.",
+    tech: ["TanStack Start", "React", "TypeScript", "Tailwind CSS", "Supabase"],
+    demo: "https://bestglobaltutors.com/",
+    problem:
+      "Students in different countries needed one place to book lessons, buy study materials and pay in a way that suits them.",
+    solution:
+      "A platform combining lesson booking, a study-material shop and several payment options, with an admin area to manage it all.",
+    features: [
+      "Lesson booking and booking lookup",
+      "Study-material sales",
+      "M-Pesa, bank and PayPal payment options",
+      "Receipts and admin tools",
+    ],
+    challenges: "Supporting local and international payment methods in one straightforward checkout.",
+    results: "Live on its own domain.",
+  },
+  {
+    slug: "pragdev",
+    title: "PragDev Software",
+    description:
+      "The website of PragDev, a software studio building websites and apps for Kenyan businesses.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
+    demo: "https://pragdev.vercel.app/",
+    github: "https://github.com/Abayo24/PragDev",
+    problem:
+      "The studio needed a site that explains its services clearly and can be found by people searching for developers in Kenya.",
+    solution:
+      "A fast, distinctive marketing site with artwork drawn in code and content structured for search engines and AI assistants.",
+    features: [
+      "Service and portfolio sections",
+      "Custom artwork drawn in code",
+      "Search and answer-engine optimisation",
+    ],
+    challenges: "Giving the brand a strong visual identity while keeping pages light.",
+    results: "Live as the studio's main website.",
+  },
+  {
+    slug: "cost-calculator",
+    title: "Software Cost Calculator",
+    description:
+      "An interactive tool that estimates what a website or app will cost in Kenyan shillings.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Express.js"],
+    demo: "https://cost-estimator-kappa.vercel.app/",
+    github: "https://github.com/Abayo24/COST-ESTIMATOR",
+    problem: "Business owners rarely know what software should cost before they ask for a quote.",
+    solution:
+      "A guided, step-by-step calculator that turns project choices into a clear KES estimate and an easy way to start a conversation.",
+    features: [
+      "Step-by-step project builder",
+      "Running cost summary in KES",
+      "Saved estimates and a pricing guide",
+      "WhatsApp handoff",
+    ],
+    challenges: "Turning technical scope decisions into questions a non-technical client can answer.",
+    results: "Deployed and live on the web.",
+  },
+  {
+    slug: "mtindo",
+    title: "Mtindo",
+    description:
+      "A multi-tenant booking and management platform for Kenyan salons, barbershops and spas.",
+    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "M-Pesa API"],
+    problem:
+      "Beauty businesses juggle bookings, walk-ins, commissions and M-Pesa payments across notebooks and chats.",
+    solution:
+      "One platform for appointments, staff, payments, stock and reports, with a public booking page for each business.",
+    features: [
+      "Online booking with double-booking protection",
+      "Walk-ins that work offline",
+      "M-Pesa payment integration",
+      "Role-based access and subscription plans",
+    ],
+    challenges:
+      "Keeping each business's data isolated and guaranteeing that two customers can never win the same slot.",
+    results: "Core platform built, with automated tests for tenant isolation and booking conflicts.",
+  },
+  {
+    slug: "ivorris-home-care",
+    title: "IVORRIS Home Care SaaS",
+    description:
+      "A home-care management platform connecting agencies, caregivers, nurses and families.",
+    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "M-Pesa API"],
+    problem:
+      "Home-care agencies need to coordinate visits, care plans, billing and family updates without losing track of anyone.",
+    solution:
+      "A multi-tenant workspace with scheduling, care plans and invoicing, plus a caregiver app and a family portal.",
+    features: [
+      "Visit scheduling with conflict detection",
+      "Caregiver check-in with offline support",
+      "Family portal with visit summaries",
+      "Invoicing, reports and agency branding",
+    ],
+    challenges:
+      "Handling sensitive records for many agencies and roles while keeping the caregiver experience simple on a phone.",
+    results: "Working platform built, with demo data for every role.",
+  },
+  {
+    slug: "inventory360",
+    title: "Inventory360",
+    description:
+      "A point-of-sale and inventory system for small and medium African businesses that keeps selling offline.",
+    tech: ["Next.js", "React", "TypeScript", "Prisma", "Tailwind CSS"],
+    problem:
+      "Shops lose sales and stock accuracy when the internet drops or when the till and the stock book disagree.",
+    solution:
+      "A single app for the till, stock, credit, suppliers and reports that runs on the phone a shopkeeper already owns.",
+    features: [
+      "Offline sales queue with automatic sync",
+      "Barcode scanning with a phone camera",
+      "Split payments and shareable PDF receipts",
+      "Role-based staff permissions",
+    ],
+    challenges:
+      "Making sure stock balances and money totals always reconcile, even when offline sales are retried.",
+    results: "Working system built, with automated checks on its money, stock and access rules.",
+  },
+  {
+    slug: "mizizi",
+    title: "Mizizi",
+    description:
+      "A private workspace for Kenyan family associations to manage members, contributions and welfare.",
+    tech: ["TanStack Start", "React", "TypeScript", "Supabase", "PostgreSQL"],
+    github: "https://github.com/Abayo24/mizizi-family-haven",
+    problem:
+      "Family welfare groups track contributions and decisions across chats and spreadsheets, which makes trust hard to maintain.",
+    solution:
+      "A shared workspace with verified M-Pesa payment records, welfare approvals, finances, events and votes.",
+    features: [
+      "Contribution plans, dues and arrears",
+      "Treasurer-verified payments with numbered receipts",
+      "Multi-person welfare approvals",
+      "Secret-ballot votes and an activity log",
+    ],
+    challenges: "Enforcing every permission in the database rather than relying on the interface.",
+    results: "Application built, with an automated database security test suite.",
+  },
+  {
+    slug: "courtboard",
+    title: "CourtBoard",
+    description:
+      "A touch-first basketball coaching board for iOS and Android that animates plays step by step.",
+    tech: ["React Native", "Expo", "TypeScript", "Reanimated"],
+    problem:
+      "Coaches need to explain plays quickly, but many digital boards are fiddly to use courtside.",
+    solution:
+      "A coaching board with large controls where players run the arrows you draw, and the whole play can be animated.",
+    features: [
+      "Draw cuts, passes, dribbles and screens",
+      "Animated step-by-step playback",
+      "Export plays as images or video",
+      "Large touch targets and screen reader support",
+    ],
+    challenges: "Keeping dragging and playback smooth while making the board accessible.",
+    results: "App built for iOS and Android with a web preview.",
+  },
+  {
+    slug: "build-with-mentor",
+    title: "Build With Mentor",
+    description:
+      "A subscription mentorship platform where students learn to build with AI and get their work reviewed.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Claude API"],
+    problem:
+      "Learners who follow developers on social media often lack a structured path and feedback on their work.",
+    solution:
+      "A mobile-first, project-based curriculum with free and Pro tiers, mentor review and a community.",
+    features: [
+      "Lessons, projects and knowledge checks",
+      "Mentor review of submitted work",
+      "Server-verified M-Pesa and card payments",
+      "AI study helper and admin CMS",
+    ],
+    challenges: "Making payments and Pro access reliable without ever trusting the browser.",
+    results: "Platform built with a full sample curriculum and a demo mode.",
+  },
+  {
+    slug: "tress",
+    title: "TRESS",
+    description: "An editorial e-commerce storefront for a premium human hair wig brand.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Stripe"],
+    problem:
+      "Premium wigs are a considered purchase, and generic shop templates do little to build confidence in the product.",
+    solution:
+      "An art-directed storefront with rich product pages, buying guides and a WhatsApp ordering fallback.",
+    features: [
+      "Shop filters by texture and lace",
+      "Bag, wishlist and secure checkout flow",
+      "Hair guide and search landing pages",
+      "Keyboard-friendly, accessible interface",
+    ],
+    challenges: "Balancing rich motion and imagery with speed and accessibility.",
+    results: "Storefront frontend built and ready for the brand's own photography and catalogue.",
+  },
+  {
     slug: "fundiloop",
     title: "FundiLoop",
     description:
       "A mobile-first service marketplace connecting Kenyan households with local skilled tradespeople.",
-    image: "/projects/fundiloop.svg",
     tech: ["Next.js 14", "TypeScript", "Tailwind CSS", "MongoDB", "NextAuth.js"],
     problem:
       "Kenyan households struggle to find vetted, nearby fundis (tradespeople) quickly, while skilled workers lack a simple digital channel to reach new clients.",
@@ -129,7 +431,6 @@ export const projects: Project[] = [
     title: "StockPilot",
     description:
       "An enterprise inventory management dashboard for Kenyan retail and wholesale businesses.",
-    image: "/projects/stockpilot.svg",
     tech: ["React", "Recharts", "Lucide", "M-Pesa API"],
     problem:
       "Retail and wholesale operators needed real-time stock visibility with local payment context — most existing tools ignore KES formatting and M-Pesa reconciliation.",
@@ -150,7 +451,6 @@ export const projects: Project[] = [
     title: "SisterHood",
     description:
       "A platform helping female basketball players find courts, join games, and connect with each other.",
-    image: "/projects/sisterhood.svg",
     tech: ["React", "Vite", "Supabase", "PostgreSQL", "TanStack Query", "React Router"],
     demo: undefined,
     problem:
@@ -167,46 +467,6 @@ export const projects: Project[] = [
       "Structuring a scalable component architecture solo, without over-engineering for a first version.",
     results:
       "Shipped a working full-stack MVP end to end, directly motivated by firsthand experience in the sport.",
-  },
-  {
-    slug: "ivorris-care",
-    title: "Ivorris Care Platform",
-    description:
-      "A responsive marketing site for a healthcare startup, built to establish its online presence.",
-    image: "/projects/ivorris.svg",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Next.js"],
-    demo: "https://ivorris-care.vercel.app/",
-    problem:
-      "A healthcare startup needed a credible online presence and a simple way for visitors to explore services and reach the business.",
-    solution:
-      "A clean, modern marketing site with a WhatsApp-first inquiry and booking flow, built on reusable Next.js/Tailwind components.",
-    features: [
-      "Service showcase with a clear visual hierarchy",
-      "WhatsApp deep-link inquiries and bookings",
-      "Reusable, scalable component library for future growth",
-    ],
-    challenges: "Communicating trust and professionalism for a healthcare brand with a lean content set.",
-    results: "Launched a production site now serving as the startup's primary online presence.",
-  },
-  {
-    slug: "st-stephens",
-    title: "St. Stephen's Cathedral Website",
-    description:
-      "A responsive website strengthening the church's online presence for members and visitors.",
-    image: "/projects/ststephens.svg",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Next.js"],
-    demo: "https://ststephenscathedralkisumu.org/",
-    problem:
-      "The cathedral needed an accessible, easy-to-maintain hub for services, ministries, events, and announcements.",
-    solution:
-      "An intuitive, content-first site architecture with reusable components for ongoing updates by non-technical staff.",
-    features: [
-      "Service times, ministries, and event listings",
-      "Announcements and contact information hub",
-      "Reusable, scalable frontend components for future content",
-    ],
-    challenges: "Keeping the information architecture simple enough for long-term, non-technical upkeep.",
-    results: "Delivered and paid in full, now live as the cathedral's official website.",
   },
 ];
 

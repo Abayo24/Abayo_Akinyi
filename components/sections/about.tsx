@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Download, GraduationCap, Briefcase } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -41,6 +42,22 @@ export function About() {
 
       <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
         <div className="lg:col-span-2">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="relative mb-8 aspect-[4/5] max-w-md overflow-hidden rounded-3xl border border-white/10"
+          >
+            <Image
+              src="/images/abayo-portrait.jpg"
+              alt={`Portrait of ${profile.name}`}
+              fill
+              sizes="(min-width: 1024px) 400px, (min-width: 480px) 448px, 100vw"
+              className="object-cover object-bottom"
+            />
+          </motion.div>
+
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}

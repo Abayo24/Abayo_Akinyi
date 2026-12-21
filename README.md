@@ -30,7 +30,7 @@ A modern, responsive portfolio showcasing my work as a Full Stack Software Devel
 - Skills and technologies section
 - Professional experience timeline
 - Certifications section
-- Contact form
+- Contact links and floating WhatsApp button
 - SEO optimized
 - Open Graph metadata
 - Dynamic sitemap and robots.txt
@@ -99,7 +99,7 @@ Replace the following before deploying your own version:
 - `public/og-image.png`
 - `public/favicon.ico`
 
-If you use the contact form, connect the API route to an email provider such as Resend or Formspree.
+The WhatsApp button and contact card use `profile.whatsapp` in `lib/data.ts`; set it to your own number.
 
 ## Performance
 

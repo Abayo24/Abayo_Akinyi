@@ -8,12 +8,21 @@ import { Button } from "@/components/ui/button";
 import { projects, type Project } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-const allTech = Array.from(new Set(projects.flatMap((p) => p.tech))).sort();
+const INITIAL_COUNT = 8;
+
+// Most-used technologies first, so the filter row shows the most useful ones.
+const techCounts = projects
+  .flatMap((p) => p.tech)
+  .reduce((counts, t) => counts.set(t, (counts.get(t) ?? 0) + 1), new Map<string, number>());
+const topTech = Array.from(techCounts.keys())
+  .sort((a, b) => techCounts.get(b)! - techCounts.get(a)!)
+  .slice(0, 8);
 
 export function Projects() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<string | null>(null);
   const [active, setActive] = useState<Project | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const filtered = useMemo(() => {
     return projects.filter((p) => {
@@ -25,13 +34,16 @@ export function Projects() {
     });
   }, [query, filter]);
 
+  const collapsed = !showAll && !query && !filter && filtered.length > INITIAL_COUNT;
+  const visible = collapsed ? filtered.slice(0, INITIAL_COUNT) : filtered;
+
   return (
     <section id="projects" className="section-pad container-px mx-auto max-w-6xl">
       <SectionHeading
         index="03"
         title="Featured"
         title2="projects"
-        description="A selection of products I've designed and built end-to-end — from healthcare marketing sites to Kenyan retail dashboards."
+        description="A selection of products I've designed and built end-to-end — from live client websites to SaaS platforms and mobile apps for the Kenyan market."
       />
 
       <div className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between mb-8">
@@ -54,7 +66,7 @@ export function Projects() {
           >
             All
           </button>
-          {allTech.slice(0, 8).map((t) => (
+          {topTech.map((t) => (
             <button
               key={t}
               onClick={() => setFilter(t === filter ? null : t)}
@@ -70,7 +82,7 @@ export function Projects() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        {filtered.map((p, i) => (
+        {visible.map((p, i) => (
           <motion.article
             key={p.slug}
             initial={{ opacity: 0, y: 24 }}
@@ -130,6 +142,14 @@ export function Projects() {
           </motion.article>
         ))}
       </div>
+
+      {collapsed && (
+        <div className="mt-10 flex justify-center">
+          <Button variant="secondary" onClick={() => setShowAll(true)}>
+            Show all {projects.length} projects
+          </Button>
+        </div>
+      )}
 
       {filtered.length === 0 && (
         <p className="text-center text-mist-500 py-16">No projects match that search.</p>
